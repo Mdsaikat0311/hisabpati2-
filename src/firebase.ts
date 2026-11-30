@@ -37,7 +37,11 @@ export const app = initializeApp(resolvedFirebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app, resolvedFirebaseConfig.firestoreDatabaseId);
 export let analytics: Analytics | null = null;
-if (typeof window !== 'undefined' && resolvedFirebaseConfig.measurementId) {
+if (
+  typeof window !== 'undefined' &&
+  window.location.protocol.startsWith('http') &&
+  resolvedFirebaseConfig.measurementId
+) {
   void isSupported()
     .then((supported) => {
       if (supported) {

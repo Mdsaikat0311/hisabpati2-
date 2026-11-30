@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowLeft } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { ArrowLeft, AlertTriangle, Trash2 } from 'lucide-react';
 import { useWallet } from '../context/WalletContext';
 
 export function TranslucentCard({
@@ -111,6 +111,79 @@ export function SnackbarToast() {
             className="text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-1"
           >
             ✕
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ConfirmDeleteDialog() {
+  const {
+    pendingDeleteConfirm,
+    confirmPendingDelete,
+    cancelPendingDelete,
+    settings,
+  } = useWallet();
+
+  useEffect(() => {
+    if (!pendingDeleteConfirm) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') cancelPendingDelete();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [cancelPendingDelete, pendingDeleteConfirm]);
+
+  if (!pendingDeleteConfirm) return null;
+  const isBn = settings.language === 'BANGLA';
+
+  return (
+    <div
+      className="fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-delete-title"
+      onClick={cancelPendingDelete}
+    >
+      <div
+        className="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/15 p-5 shadow-2xl space-y-4"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start gap-3">
+          <div className="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+            <AlertTriangle size={22} />
+          </div>
+          <div className="min-w-0 flex-1 space-y-1">
+            <h3
+              id="confirm-delete-title"
+              className="text-base font-extrabold text-slate-900 dark:text-white"
+            >
+              {pendingDeleteConfirm.title}
+            </h3>
+            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              {pendingDeleteConfirm.message}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 pt-1">
+          <button
+            type="button"
+            onClick={cancelPendingDelete}
+            className="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition"
+          >
+            {isBn ? 'বাতিল করুন' : 'Cancel'}
+          </button>
+          <button
+            type="button"
+            onClick={confirmPendingDelete}
+            className="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition"
+          >
+            <Trash2 size={14} />
+            <span>
+              {pendingDeleteConfirm.confirmLabel || (isBn ? 'হ্যাঁ, মুছে ফেলুন' : 'Delete')}
+            </span>
           </button>
         </div>
       </div>

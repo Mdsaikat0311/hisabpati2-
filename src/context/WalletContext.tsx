@@ -91,6 +91,13 @@ export interface SnackbarState {
   onAction?: () => void;
 }
 
+export interface DeleteConfirmRequest {
+  title: string;
+  message: string;
+  confirmLabel?: string;
+  onConfirm: () => void;
+}
+
 const DEFAULT_SECTION_ORDER: HomeSectionKey[] = [
   'budget',
   'bills',
@@ -294,6 +301,10 @@ interface WalletContextValue {
   snackbar: SnackbarState | null;
   showSnackbar: (message: string, actionLabel?: string, onAction?: () => void) => void;
   dismissSnackbar: () => void;
+  pendingDeleteConfirm: DeleteConfirmRequest | null;
+  requestDeleteConfirmation: (req: DeleteConfirmRequest) => void;
+  confirmPendingDelete: () => void;
+  cancelPendingDelete: () => void;
 
   navigateToTab: (tab: PrimaryTab) => void;
   openSubScreen: (screen: SubScreen, params?: Record<string, string>) => void;
@@ -411,6 +422,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [subScreenStack, setSubScreenStack] = useState<SubScreenEntry[]>([]);
   const [txLaunchParams, setTxLaunchParams] = useState<AddTransactionParams>({});
   const [snackbar, setSnackbar] = useState<SnackbarState | null>(null);
+  const [pendingDeleteConfirm, setPendingDeleteConfirm] = useState<DeleteConfirmRequest | null>(null);
   const [systemDark, setSystemDark] = useState<boolean>(() =>
     typeof window !== 'undefined' && window.matchMedia
       ? window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -462,6 +474,23 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   );
 
   const dismissSnackbar = useCallback(() => setSnackbar(null), []);
+
+  const requestDeleteConfirmation = useCallback((req: DeleteConfirmRequest) => {
+    setPendingDeleteConfirm(req);
+  }, []);
+
+  const cancelPendingDelete = useCallback(() => {
+    setPendingDeleteConfirm(null);
+  }, []);
+
+  const confirmPendingDelete = useCallback(() => {
+    setPendingDeleteConfirm((curr) => {
+      if (curr) {
+        curr.onConfirm();
+      }
+      return null;
+    });
+  }, []);
 
   // System dark mode listener
   useEffect(() => {
@@ -525,7 +554,11 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   // Firebase Auth & Firestore connectivity
   useEffect(() => {
     void testFirestoreConnection();
+    const fallbackTimer = window.setTimeout(() => {
+      setAuthReady(true);
+    }, 3500);
     const unsub = subscribeAuthState((user) => {
+      window.clearTimeout(fallbackTimer);
       setAuthUser(user);
       setAuthReady(true);
       if (!user) {
@@ -539,7 +572,10 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         }));
       }
     });
-    return unsub;
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      unsub();
+    };
   }, []);
 
   // Auto-restore all previous data from Firebase on login (before enabling auto-backup)
@@ -1887,6 +1923,10 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     snackbar,
     showSnackbar,
     dismissSnackbar,
+    pendingDeleteConfirm,
+    requestDeleteConfirmation,
+    confirmPendingDelete,
+    cancelPendingDelete,
 
     navigateToTab,
     openSubScreen,

@@ -31,7 +31,7 @@ export function AuthScreen() {
       {/* Welcome screen artistic backdrop */}
       <div
         className="absolute inset-0 bg-cover bg-center scale-105"
-        style={{ backgroundImage: "url('/assets/bg_welcome_screen.png')" }}
+        style={{ backgroundImage: "url('./assets/bg_welcome_screen.png')" }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-slate-950/65 via-slate-950/55 to-slate-950/90 backdrop-blur-[2px]" />
 
@@ -57,7 +57,7 @@ export function AuthScreen() {
       <div className="relative z-10 max-w-md w-full mx-auto px-5 my-auto py-8 flex flex-col items-center text-center">
         <div className="w-24 h-24 rounded-3xl bg-white/15 backdrop-blur-xl border border-white/25 p-3 shadow-2xl flex items-center justify-center mb-5">
           <img
-            src="/assets/ic_app_logo.png"
+            src="./assets/ic_app_logo.png"
             alt={t('app_name', settings.language)}
             className="w-full h-full object-contain rounded-2xl"
           />

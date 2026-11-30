@@ -15,8 +15,16 @@ export function AddBudgetScreen({
   initialCategoryName?: string;
   initialOverall?: boolean;
 }) {
-  const { budgets, categories, settings, saveBudget, deleteBudget, closeSubScreen, showSnackbar } =
-    useWallet();
+  const {
+    budgets,
+    categories,
+    settings,
+    saveBudget,
+    deleteBudget,
+    requestDeleteConfirmation,
+    closeSubScreen,
+    showSnackbar,
+  } = useWallet();
   const isBn = settings.language === 'BANGLA';
   const existing = budgetId ? budgets.find((b) => b.id === budgetId) : undefined;
   const expenseCategories = categories.filter((c) => !c.isIncome && !c.isTransfer);
@@ -76,10 +84,18 @@ export function AddBudgetScreen({
           existing && (
             <button
               type="button"
-              onClick={() => {
-                deleteBudget(existing.id);
-                closeSubScreen();
-              }}
+              onClick={() =>
+                requestDeleteConfirmation({
+                  title: isBn ? 'বাজেট মুছে ফেলবেন?' : 'Delete budget?',
+                  message: isBn
+                    ? 'আপনি কি এই বাজেটটি মুছে ফেলতে চান?'
+                    : 'Are you sure you want to delete this budget?',
+                  onConfirm: () => {
+                    deleteBudget(existing.id);
+                    closeSubScreen();
+                  },
+                })
+              }
               className="w-9 h-9 rounded-full bg-rose-500/15 text-rose-600 flex items-center justify-center"
             >
               <Trash2 size={16} />

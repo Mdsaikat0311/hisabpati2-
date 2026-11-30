@@ -52,6 +52,7 @@ export function SettingsScreen() {
     refreshAuthSession,
     signOutUser,
     showSnackbar,
+    requestDeleteConfirmation,
   } = useWallet();
 
   const isBn = settings.language === 'BANGLA';
@@ -421,10 +422,18 @@ export function SettingsScreen() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      deleteAccount(acc.id);
-                      showSnackbar(isBn ? `${acc.name} মুছে ফেলা হয়েছে` : `${acc.name} removed`);
-                    }}
+                    onClick={() =>
+                      requestDeleteConfirmation({
+                        title: isBn ? 'কার্ড / অ্যাকাউন্ট মুছে ফেলবেন?' : 'Delete card / account?',
+                        message: isBn
+                          ? `আপনি কি "${acc.name}" কার্ডটি মুছে ফেলতে চান?`
+                          : `Are you sure you want to delete "${acc.name}"?`,
+                        onConfirm: () => {
+                          deleteAccount(acc.id);
+                          showSnackbar(isBn ? `${acc.name} মুছে ফেলা হয়েছে` : `${acc.name} removed`);
+                        },
+                      })
+                    }
                     aria-label={isBn ? 'মুছুন' : 'Delete'}
                     className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-500/10"
                   >
@@ -548,7 +557,15 @@ export function SettingsScreen() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => deleteSpendingWay(way.id)}
+                            onClick={() =>
+                              requestDeleteConfirmation({
+                                title: isBn ? 'খাত মুছে ফেলবেন?' : 'Delete way?',
+                                message: isBn
+                                  ? `আপনি কি "${way.name}" খাতটি মুছে ফেলতে চান?`
+                                  : `Are you sure you want to delete "${way.name}"?`,
+                                onConfirm: () => deleteSpendingWay(way.id),
+                              })
+                            }
                             aria-label={isBn ? 'মুছুন' : 'Delete'}
                             className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-500/10"
                           >
@@ -572,7 +589,15 @@ export function SettingsScreen() {
                               <span>{sub}</span>
                               <button
                                 type="button"
-                                onClick={() => deleteSpendingSubWay(way.id, sub)}
+                                onClick={() =>
+                                  requestDeleteConfirmation({
+                                    title: isBn ? 'সাবখাত মুছে ফেলবেন?' : 'Delete sub-way?',
+                                    message: isBn
+                                      ? `আপনি কি "${way.name}" থেকে "${sub}" সাবখাতটি মুছে ফেলতে চান?`
+                                      : `Are you sure you want to remove "${sub}" from "${way.name}"?`,
+                                    onConfirm: () => deleteSpendingSubWay(way.id, sub),
+                                  })
+                                }
                                 aria-label={isBn ? `${sub} মুছুন` : `Remove ${sub}`}
                                 className="w-5 h-5 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 transition"
                               >

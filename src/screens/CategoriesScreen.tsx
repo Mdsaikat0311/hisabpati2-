@@ -27,6 +27,7 @@ export function CategoriesScreen() {
     restoreDefaultCategories,
     addSubcategory,
     deleteSubcategory,
+    requestDeleteConfirmation,
     closeSubScreen,
     showSnackbar,
   } = useWallet();
@@ -218,10 +219,18 @@ export function CategoriesScreen() {
                 {editingCat && (
                   <button
                     type="button"
-                    onClick={() => {
-                      deleteCategory(editingCat.id);
-                      setEditingCat(null);
-                    }}
+                    onClick={() =>
+                      requestDeleteConfirmation({
+                        title: isBn ? 'ক্যাটাগরি মুছে ফেলবেন?' : 'Delete category?',
+                        message: isBn
+                          ? `আপনি কি "${editingCat.nameBn || editingCat.name}" ক্যাটাগরিটি মুছে ফেলতে চান?`
+                          : `Are you sure you want to delete "${editingCat.name}"?`,
+                        onConfirm: () => {
+                          deleteCategory(editingCat.id);
+                          setEditingCat(null);
+                        },
+                      })
+                    }
                     className="p-1.5 rounded-xl bg-rose-500/15 text-rose-600"
                   >
                     <Trash2 size={15} />
@@ -337,7 +346,15 @@ export function CategoriesScreen() {
                           {isBn && sub.nameBn ? sub.nameBn : sub.name}
                           <button
                             type="button"
-                            onClick={() => deleteSubcategory(sub.id)}
+                            onClick={() =>
+                              requestDeleteConfirmation({
+                                title: isBn ? 'সাবক্যাটাগরি মুছে ফেলবেন?' : 'Delete subcategory?',
+                                message: isBn
+                                  ? `আপনি কি "${sub.nameBn || sub.name}" সাবক্যাটাগরিটি মুছে ফেলতে চান?`
+                                  : `Are you sure you want to delete "${sub.name}"?`,
+                                onConfirm: () => deleteSubcategory(sub.id),
+                              })
+                            }
                             className="text-rose-500"
                           >
                             ×

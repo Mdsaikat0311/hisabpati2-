@@ -35,6 +35,7 @@ export function HomeScreen() {
     addSpendingSubWay,
     addTransaction,
     deleteTransaction,
+    requestDeleteConfirmation,
     navigateToTab,
     showSnackbar,
   } = useWallet();
@@ -531,7 +532,7 @@ export function HomeScreen() {
       <header className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5 min-w-0">
           <img
-            src="/assets/ic_app_logo.png"
+            src="./assets/ic_app_logo.png"
             alt="Hishab Pati"
             className="w-9 h-9 rounded-xl object-contain shrink-0"
           />
@@ -1446,7 +1447,15 @@ export function HomeScreen() {
                           </span>
                           <button
                             type="button"
-                            onClick={() => deleteTransaction(tx.id)}
+                            onClick={() =>
+                              requestDeleteConfirmation({
+                                title: isBn ? 'হিসাব মুছে ফেলবেন?' : 'Delete entry?',
+                                message: isBn
+                                  ? `আপনি কি "${mainTitle}" (${formatCurrency(tx.amount, settings.currencySymbol, settings.language)}) হিসাবটি মুছে ফেলতে চান?`
+                                  : `Are you sure you want to delete "${mainTitle}" (${formatCurrency(tx.amount, settings.currencySymbol, settings.language)})?`,
+                                onConfirm: () => deleteTransaction(tx.id),
+                              })
+                            }
                             aria-label={isBn ? 'মুছুন' : 'Delete'}
                             className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 transition"
                           >

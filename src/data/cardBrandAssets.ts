@@ -135,19 +135,19 @@ export function filterMfsProviders(
 
 export function getMfsLogoPath(provider?: string | null): string | null {
   const p = (provider || '').trim().toLowerCase();
-  if (p.includes('bkash')) return '/assets/ic_mfs_bkash.png';
-  if (p.includes('nagad')) return '/assets/ic_mfs_nagad.png';
-  if (p.includes('rocket')) return '/assets/ic_mfs_rocket.png';
-  if (p.includes('upay')) return '/assets/ic_mfs_upay.png';
+  if (p.includes('bkash')) return './assets/ic_mfs_bkash.png';
+  if (p.includes('nagad')) return './assets/ic_mfs_nagad.png';
+  if (p.includes('rocket')) return './assets/ic_mfs_rocket.png';
+  if (p.includes('upay')) return './assets/ic_mfs_upay.png';
   return null;
 }
 
 export function getCardNetworkLogoPath(network?: string | null): string | null {
   const n = (network || '').trim().toLowerCase();
-  if (n.includes('visa')) return '/assets/ic_net_visa.png';
-  if (n.includes('master')) return '/assets/ic_net_mastercard.png';
-  if (n.includes('american') || n.includes('amex')) return '/assets/ic_net_amex.png';
-  if (n.includes('union')) return '/assets/ic_net_unionpay.png';
+  if (n.includes('visa')) return './assets/ic_net_visa.png';
+  if (n.includes('master')) return './assets/ic_net_mastercard.png';
+  if (n.includes('american') || n.includes('amex')) return './assets/ic_net_amex.png';
+  if (n.includes('union')) return './assets/ic_net_unionpay.png';
   return null;
 }
 

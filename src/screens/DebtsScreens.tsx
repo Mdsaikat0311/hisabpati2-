@@ -210,6 +210,7 @@ export function DebtDetailsScreen({ debtId }: { debtId: string }) {
     openSubScreen,
     markDebtSettled,
     deleteDebt,
+    requestDeleteConfirmation,
   } = useWallet();
   const debt = debts.find((d) => d.id === debtId);
   const linkedTxs = useMemo(
@@ -245,10 +246,19 @@ export function DebtDetailsScreen({ debtId }: { debtId: string }) {
         rightAction={
           <button
             type="button"
-            onClick={() => {
-              deleteDebt(debt.id);
-              closeSubScreen();
-            }}
+            onClick={() =>
+              requestDeleteConfirmation({
+                title: settings.language === 'BANGLA' ? 'ধারের হিসাব মুছে ফেলবেন?' : 'Delete debt record?',
+                message:
+                  settings.language === 'BANGLA'
+                    ? `আপনি কি "${debt.personName}"-এর হিসাবটি মুছে ফেলতে চান?`
+                    : `Are you sure you want to delete the record for "${debt.personName}"?`,
+                onConfirm: () => {
+                  deleteDebt(debt.id);
+                  closeSubScreen();
+                },
+              })
+            }
             className="w-9 h-9 rounded-full bg-rose-500/15 text-rose-600 flex items-center justify-center"
           >
             <Trash2 size={16} />

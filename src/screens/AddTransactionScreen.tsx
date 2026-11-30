@@ -33,6 +33,7 @@ export function AddTransactionScreen() {
     addTransaction,
     updateTransaction,
     deleteTransaction,
+    requestDeleteConfirmation,
     closeSubScreen,
     openSubScreen,
     showSnackbar,
@@ -260,10 +261,18 @@ export function AddTransactionScreen() {
             {editing && (
               <button
                 type="button"
-                onClick={() => {
-                  deleteTransaction(editing.id);
-                  closeSubScreen();
-                }}
+                onClick={() =>
+                  requestDeleteConfirmation({
+                    title: isBn ? 'লেনদেন মুছে ফেলবেন?' : 'Delete transaction?',
+                    message: isBn
+                      ? `আপনি কি "${editing.title || editing.category}" লেনদেনটি মুছে ফেলতে চান?`
+                      : `Are you sure you want to delete "${editing.title || editing.category}"?`,
+                    onConfirm: () => {
+                      deleteTransaction(editing.id);
+                      closeSubScreen();
+                    },
+                  })
+                }
                 className="w-9 h-9 rounded-full bg-rose-500/15 text-rose-600 flex items-center justify-center"
                 aria-label={t('delete', settings.language)}
               >

@@ -177,7 +177,7 @@ export function AboutScreen() {
       <div className="max-w-xl mx-auto px-4 pt-6 space-y-5">
         <TranslucentCard className="p-6 text-center space-y-4">
           <img
-            src="/assets/ic_app_logo.png"
+            src="./assets/ic_app_logo.png"
             alt="Hishab Pati"
             className="w-20 h-20 rounded-3xl mx-auto object-contain shadow-md"
           />

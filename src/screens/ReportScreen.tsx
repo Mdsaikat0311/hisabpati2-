@@ -31,6 +31,7 @@ export function ReportScreen() {
     spendingWays,
     settings,
     deleteTransaction,
+    requestDeleteConfirmation,
   } = useWallet();
   const isBn = settings.language === 'BANGLA';
 
@@ -507,7 +508,15 @@ export function ReportScreen() {
                             })()}
                             <button
                               type="button"
-                              onClick={() => deleteTransaction(tx.id)}
+                              onClick={() =>
+                                requestDeleteConfirmation({
+                                  title: isBn ? 'হিসাব মুছে ফেলবেন?' : 'Delete entry?',
+                                  message: isBn
+                                    ? `আপনি কি "${tx.title || khath.name}" (${formatCurrency(tx.amount, settings.currencySymbol, settings.language)}) হিসাবটি মুছে ফেলতে চান?`
+                                    : `Are you sure you want to delete "${tx.title || khath.name}" (${formatCurrency(tx.amount, settings.currencySymbol, settings.language)})?`,
+                                  onConfirm: () => deleteTransaction(tx.id),
+                                })
+                              }
                               aria-label={isBn ? 'মুছুন' : 'Delete'}
                               className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-500/10"
                             >

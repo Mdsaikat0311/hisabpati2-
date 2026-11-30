@@ -4,7 +4,7 @@ import { WalletProvider, useWallet } from './context/WalletContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { BackgroundLayer } from './components/BackgroundLayer';
 import { FloatingBottomNav } from './components/FloatingBottomNav';
-import { SnackbarToast } from './components/GlassPrimitives';
+import { ConfirmDeleteDialog, SnackbarToast } from './components/GlassPrimitives';
 import { AuthScreen } from './screens/AuthScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { ReportScreen } from './screens/ReportScreen';
@@ -86,7 +86,7 @@ function AppShell() {
       <div className="relative min-h-screen flex items-center justify-center">
         <BackgroundLayer />
         <img
-          src="/assets/ic_app_logo.png"
+          src="./assets/ic_app_logo.png"
           alt="Hishab Pati"
           className="w-16 h-16 rounded-2xl animate-pulse object-contain"
         />
@@ -108,6 +108,7 @@ function AppShell() {
         <FloatingBottomNav />
       </main>
       <SnackbarToast />
+      <ConfirmDeleteDialog />
     </div>
   );
 }

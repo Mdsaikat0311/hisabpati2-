@@ -129,6 +129,7 @@ export function ActivityScreen() {
     settings,
     openAddTransaction,
     deleteTransaction,
+    requestDeleteConfirmation,
   } = useWallet();
   const isBn = settings.language === 'BANGLA';
 
@@ -1509,8 +1510,17 @@ export function ActivityScreen() {
                 type="button"
                 onClick={() => {
                   const id = selectedTx.id;
-                  setSelectedTx(null);
-                  deleteTransaction(id);
+                  const label = selectedTx.title || selectedTx.subcategory || selectedTx.category;
+                  requestDeleteConfirmation({
+                    title: isBn ? 'লেনদেন মুছে ফেলবেন?' : 'Delete transaction?',
+                    message: isBn
+                      ? `আপনি কি "${label}" লেনদেনটি মুছে ফেলতে চান?`
+                      : `Are you sure you want to delete "${label}"?`,
+                    onConfirm: () => {
+                      setSelectedTx(null);
+                      deleteTransaction(id);
+                    },
+                  });
                 }}
                 className="flex-1 py-2.5 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-1.5"
               >
